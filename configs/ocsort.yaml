@@ -1,0 +1,23 @@
+# OC-SORT Tracker Configuration for Ultralytics
+tracker_type: ocsort
+
+# Detection thresholds
+track_high_thresh: 0.5      # High confidence threshold for keeping tracks
+track_low_thresh: 0.1       # Low confidence threshold for tentative tracks
+new_track_thresh: 0.6       # Threshold for initializing new tracks
+
+# Association parameters
+match_thresh: 0.8           # IoU threshold for data association
+proximity_thresh: 0.5       # Proximity threshold for ReID (if enabled)
+appearance_thresh: 0.25     # Appearance embedding threshold
+
+# Tracking behavior
+with_reid: False            # Enable ReID feature (requires additional model)
+frame_rate: 30              # Expected video FPS for motion modeling
+track_buffer: 30            # Frames to keep track after lost (for occlusion)
+
+# OC-SORT specific
+delta_t: 3                  # Time delta for observation-centric sorting
+asso_func: iou              # Association function: iou, giou, diou, ciou
+inertia: 0.2                # Inertia factor for velocity smoothing
+use_byte: False             # Use ByteAssociation for low-confidence detections

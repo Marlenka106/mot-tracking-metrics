@@ -1,0 +1,18 @@
+cat > .gitignore << 'EOF'
+# Окружение
+venv/ .venv/ env/
+__pycache__/ *.pyc
+
+# Модели и веса (тяжёлые, скачиваются при запуске)
+*.pt *.pth *.onnx *.engine *.bin
+
+# Выводы, видео, логи, отчёты (хранятся локально)
+outputs*/ runs/ videos/
+*.mp4 *.avi *.mkv *.mov
+*.log *.csv *.json *.txt
+=8.2.0
+readme.txt
+
+# IDE/OS
+.vscode/ .idea/ .DS_Store Thumbs.db
+EOF
